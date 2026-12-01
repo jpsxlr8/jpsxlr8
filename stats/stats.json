@@ -1,0 +1,101 @@
+{
+  "login": "jpsxlr8",
+  "generated": "2026-12-01",
+  "commits": 621,
+  "prs": 14,
+  "issues": 5,
+  "stars": 22,
+  "forks": 0,
+  "repos": 40,
+  "followers": 19,
+  "following": 44,
+  "year_total": 107,
+  "current_streak": 1,
+  "longest_streak": 112,
+  "languages": [
+    {
+      "name": "Jupyter Notebook",
+      "pct": 81.06
+    },
+    {
+      "name": "JavaScript",
+      "pct": 6.87
+    },
+    {
+      "name": "C++",
+      "pct": 3.61
+    },
+    {
+      "name": "SCSS",
+      "pct": 3.38
+    },
+    {
+      "name": "Python",
+      "pct": 1.37
+    },
+    {
+      "name": "Java",
+      "pct": 1.12
+    },
+    {
+      "name": "CSS",
+      "pct": 0.95
+    },
+    {
+      "name": "HTML",
+      "pct": 0.93
+    },
+    {
+      "name": "Assembly",
+      "pct": 0.22
+    },
+    {
+      "name": "MATLAB",
+      "pct": 0.19
+    },
+    {
+      "name": "AGS Script",
+      "pct": 0.12
+    },
+    {
+      "name": "EJS",
+      "pct": 0.06
+    },
+    {
+      "name": "Makefile",
+      "pct": 0.04
+    },
+    {
+      "name": "C",
+      "pct": 0.04
+    },
+    {
+      "name": "R",
+      "pct": 0.03
+    },
+    {
+      "name": "Rust",
+      "pct": 0.02
+    },
+    {
+      "name": "Ruby",
+      "pct": 0.01
+    },
+    {
+      "name": "C#",
+      "pct": 0.0
+    },
+    {
+      "name": "Clojure",
+      "pct": 0.0
+    },
+    {
+      "name": "Go",
+      "pct": 0.0
+    },
+    {
+      "name": "Dart",
+      "pct": 0.0
+    }
+  ]
+}
