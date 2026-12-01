@@ -41,13 +41,6 @@ Here are some ideas to get you started:
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="stats/activity-dark.svg">
-    <img alt="Contribution activity heatmap for the last year" src="stats/activity-light.svg" width="100%">
-  </picture>
-</p>
-
-<p align="center">
-  <picture>
     <source media="(prefers-color-scheme: dark)" srcset="stats/languages-dark.svg">
     <img alt="Top languages by code size" src="stats/languages-light.svg" width="100%">
   </picture>

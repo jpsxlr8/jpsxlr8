@@ -9,8 +9,7 @@ Run by .github/workflows/update-stats.yml; uses only the Python standard library
     python scripts/generate_stats.py --demo --out /tmp/preview     # fake data, for design checks
     python scripts/generate_stats.py --placeholder --out stats     # empty "waiting" cards
 
-Output (in --out): overview-{light,dark}.svg, activity-{light,dark}.svg,
-languages-{light,dark}.svg and stats.json.
+Output (in --out): overview-{light,dark}.svg, languages-{light,dark}.svg and stats.json.
 """
 import argparse
 import datetime as dt
@@ -32,13 +31,11 @@ FONT = '-apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, A
 PALETTES = {
     "light": {
         "bg": "#ffffff", "border": "#d0d7de", "surface": "#f6f8fa", "text": "#1f2328",
-        "muted": "#656d76", "accent": "#5b5bd6", "accent2": "#0ea5e9",
-        "heat": ["#ebedf0", "#c7d2fe", "#8b93f5", "#5b5bd6", "#3730a3"], "skeleton": "#e6e9ee",
+        "muted": "#656d76", "accent": "#5b5bd6", "accent2": "#0ea5e9", "skeleton": "#e6e9ee",
     },
     "dark": {
         "bg": "#0d1117", "border": "#30363d", "surface": "#161b22", "text": "#e6edf3",
-        "muted": "#8b949e", "accent": "#8b93ff", "accent2": "#38bdf8",
-        "heat": ["#161b22", "#2a3170", "#4651c4", "#7c86ff", "#c7ccff"], "skeleton": "#21262d",
+        "muted": "#8b949e", "accent": "#8b93ff", "accent2": "#38bdf8", "skeleton": "#21262d",
     },
 }
 
@@ -348,67 +345,6 @@ def render_overview(s, p, placeholder):
     return "".join(out)
 
 
-def heat_level(count, thresholds):
-    if count <= 0:
-        return 0
-    for i, t in enumerate(thresholds):
-        if count <= t:
-            return i + 1
-    return 4
-
-
-def render_activity(s, p, placeholder):
-    cell, gap = 11, 3
-    pitch = cell + gap
-    left, top = PAD + 30, 82
-    h = 222
-    today = dt.date.today() if placeholder else s["today"]
-    days = {} if placeholder else s["days"]
-    sunday = today - dt.timedelta(days=(today.weekday() + 1) % 7)
-    start = sunday - dt.timedelta(weeks=52)
-    nonzero = sorted(c for d, c in days.items() if c > 0 and start <= d <= today)
-    thr = [nonzero[int(len(nonzero) * q) - 1 if len(nonzero) * q >= 1 else 0] for q in (0.25, 0.5, 0.75)] if nonzero else [1, 2, 3]
-
-    total = 0 if placeholder else s["year_total"]
-    out = [svg_open(h, "Contribution activity", f"Contribution heatmap for the last year ({total} contributions).", p)]
-    out.append(f'<text x="{PAD}" y="42" class="h2">Contribution activity</text>')
-    right = "Waiting for the first update" if placeholder else f"{total:,} contributions in the last year"
-    out.append(f'<text x="{WIDTH - PAD}" y="42" class="s" text-anchor="end">{esc(right)}</text>')
-
-    for r, label in ((1, "Mon"), (3, "Wed"), (5, "Fri")):
-        out.append(f'<text x="{PAD}" y="{top + r * pitch + cell - 1}" class="s">{label}</text>')
-
-    last_month, last_col = None, -10
-    cells = []
-    for col in range(53):
-        week_start = start + dt.timedelta(weeks=col)
-        if week_start.month != last_month:
-            if col - last_col >= 3 and col <= 50:
-                out.append(f'<text x="{left + col * pitch}" y="{top - 9}" class="s">{week_start.strftime("%b")}</text>')
-                last_col = col
-            last_month = week_start.month
-        for row in range(7):
-            d = week_start + dt.timedelta(days=row)
-            if d > today:
-                continue
-            c = days.get(d, 0)
-            lvl = heat_level(c, thr)
-            tip = "" if placeholder else f"<title>{c} contribution{'s' if c != 1 else ''} on {esc(d.strftime('%a'))}, {esc(fmt_date(d))}</title>"
-            fill = p["skeleton"] if placeholder else p["heat"][lvl]
-            cells.append(f'<rect class="fade" style="animation-delay:{col * 14}ms" x="{left + col * pitch}" y="{top + row * pitch}" '
-                         f'width="{cell}" height="{cell}" rx="2.5" fill="{fill}">{tip}</rect>')
-    out.extend(cells)
-
-    ly = top + 7 * pitch + 22
-    lx = WIDTH - PAD - (5 * pitch + 62 + 34)
-    out.append(f'<text x="{lx}" y="{ly + 9}" class="s">Less</text>')
-    for i in range(5):
-        out.append(f'<rect x="{lx + 30 + i * pitch}" y="{ly}" width="{cell}" height="{cell}" rx="2.5" fill="{p["heat"][i]}"/>')
-    out.append(f'<text x="{lx + 30 + 5 * pitch + 4}" y="{ly + 9}" class="s">More</text>')
-    out.append("</svg>\n")
-    return "".join(out)
-
-
 def render_languages(s, p, placeholder):
     langs = [] if placeholder else s["languages"]
     top = langs[:8]
@@ -451,7 +387,7 @@ def render_languages(s, p, placeholder):
 # --------------------------------------------------------------------------- main
 def write_all(stats, out_dir, placeholder):
     os.makedirs(out_dir, exist_ok=True)
-    renderers = {"overview": render_overview, "activity": render_activity, "languages": render_languages}
+    renderers = {"overview": render_overview, "languages": render_languages}
     for theme, pal in PALETTES.items():
         for name, fn in renderers.items():
             path = os.path.join(out_dir, f"{name}-{theme}.svg")
