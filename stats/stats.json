@@ -15,27 +15,27 @@
   "languages": [
     {
       "name": "Jupyter Notebook",
-      "pct": 81.06
+      "pct": 80.69
     },
     {
       "name": "JavaScript",
-      "pct": 6.87
-    },
-    {
-      "name": "C++",
-      "pct": 3.61
+      "pct": 6.96
     },
     {
       "name": "SCSS",
-      "pct": 3.38
+      "pct": 3.76
+    },
+    {
+      "name": "C++",
+      "pct": 3.6
     },
     {
       "name": "Python",
-      "pct": 1.37
+      "pct": 1.36
     },
     {
       "name": "Java",
-      "pct": 1.12
+      "pct": 1.11
     },
     {
       "name": "CSS",
@@ -43,11 +43,11 @@
     },
     {
       "name": "HTML",
-      "pct": 0.93
+      "pct": 0.85
     },
     {
       "name": "Assembly",
-      "pct": 0.22
+      "pct": 0.21
     },
     {
       "name": "MATLAB",
