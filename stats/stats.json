@@ -1,6 +1,6 @@
 {
   "login": "jpsxlr8",
-  "generated": "2026-12-01",
+  "generated": "2026-12-02",
   "commits": 621,
   "prs": 14,
   "issues": 5,
@@ -9,17 +9,17 @@
   "repos": 40,
   "followers": 19,
   "following": 44,
-  "year_total": 107,
-  "current_streak": 1,
+  "year_total": 109,
+  "current_streak": 2,
   "longest_streak": 112,
   "languages": [
     {
       "name": "Jupyter Notebook",
-      "pct": 80.69
+      "pct": 80.76
     },
     {
       "name": "JavaScript",
-      "pct": 6.96
+      "pct": 6.97
     },
     {
       "name": "SCSS",
@@ -31,7 +31,7 @@
     },
     {
       "name": "Python",
-      "pct": 1.36
+      "pct": 1.28
     },
     {
       "name": "Java",
@@ -43,7 +43,7 @@
     },
     {
       "name": "HTML",
-      "pct": 0.85
+      "pct": 0.86
     },
     {
       "name": "Assembly",
